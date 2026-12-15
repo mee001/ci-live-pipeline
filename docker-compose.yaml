@@ -1,0 +1,18 @@
+services:
+  ci-live-pipeline:
+    build: .
+    image: ci-live-pipeline:latest
+    container_name: ci-live-pipeline
+    ports:
+      - "5000:5000"
+    environment:
+      - REDIS_HOST=redis-db
+    depends_on:
+      - redis-db
+  redis-db:
+    image: redis:7-alpine
+    container_name: redis-db
+    volumes:
+      - redis-data:/data
+volumes:
+  redis-data:

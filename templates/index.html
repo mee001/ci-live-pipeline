@@ -1,0 +1,7 @@
+<!DOCTYPE html><html><head><title>To-Do - CI Live Pipeline</title>
+<style>body{font-family:Arial;max-width:600px;margin:50px auto}input{padding:10px;width:70%}button{padding:10px;background:#007bff;color:white;border:none}li{padding:10px;background:#f1f1f1;margin:5px 0;list-style:none}a{color:red;float:right}</style>
+</head><body><h1>📝 To-Do - CI Live Pipeline</h1>
+<p>Storage: {{ 'Redis (2-Tier) ✅' if use_redis else 'Memory (1-Tier)' }}</p>
+<form action="/add" method="POST"><input name="task" placeholder="Add new task..." required><button>Add</button></form>
+<ul>{% for t in todos %}<li>{{ t }} <a href="/delete/{{ loop.index0 }}">Delete</a></li>{% endfor %}</ul>
+</body></html>
